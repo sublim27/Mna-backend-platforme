@@ -1,0 +1,332 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Better Auth tables ───────────────────────────────────────────────────────
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  role          String    @default("user")
+  banned        Boolean   @default(false)
+  banReason     String?
+  banExpires    DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id])
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("verification")
+}
+
+model Incident {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  severity    String
+  status      String   @default("open")
+  assignedTo  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ─── Enums ────────────────────────────────────────────────────────────────────
+
+enum AlertStatus {
+  new
+  investigating
+  resolved
+  false_positive
+}
+
+enum Severity {
+  critical
+  high
+  medium
+  low
+  info
+}
+
+enum SourceType {
+  firewall
+  endpoint
+  auth
+  ids
+  waf
+  email
+  cloud
+}
+
+enum CorrelationType {
+  trigger
+  context
+  related
+}
+
+enum ContractStatus {
+  trial
+  active
+  suspended
+  churned
+}
+
+// ─── Client ───────────────────────────────────────────────────────────────────
+
+model Client {
+  // ── Identity
+  id        String @id @default(cuid())
+  slug      String @unique  // used as clientId in alerts e.g. "startup-x"
+  name      String
+  shortName String
+  industry  String
+  color     String @default("#1AABBA")
+
+  // ── Contact
+  contactName  String
+  contactEmail String
+  contactPhone String?
+
+  // ── Contract
+  contractStatus ContractStatus @default(trial)
+  contractStart  DateTime
+  contractEnd    DateTime?
+
+  // ── Pipeline config (auto-generated on create)
+  kafkaTopic      String @unique // "wazuh-alerts-startup-x"
+  opensearchIndex String @unique // "wazuh-alerts-startup-x-*"
+  vpnCidr         String         // "10.10.5.0/24"
+  fluentbitConfig Json           // full FluentBit config stored as JSON
+
+  // ── Manifest overrides
+  rawManifests   Json?  // { namespace?: "...", fluentbitConfigMap?: "...", ... }
+  manifestFields Json?  // { memBufLimit?: "100MB", partitions?: 3, inputPath?: "..." }
+
+  // ── Deployment state
+  deployStatus   String    @default("not_deployed") // not_deployed | pending | deployed | failed
+  deployedAt     DateTime?
+
+  // ── Lifecycle
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // ── Relations
+  alerts Alert[]
+
+  @@index([contractStatus])
+  @@index([isActive])
+  @@map("clients")
+}
+
+// ─── Alert ───────────────────────────────────────────────────────────────────
+
+model Alert {
+  // ── Wazuh identity
+  id             String   @id
+  wazuhTimestamp String
+  timestamp      DateTime @map("@timestamp")
+
+  // ── Multi-tenancy
+  clientId String
+  client   Client @relation(fields: [clientId], references: [slug])
+
+  // ── Rule fields
+  ruleId          String
+  ruleLevel       Int
+  ruleDescription String
+  ruleGroups      String[]
+  ruleFiredtimes  Int
+  ruleMail        Boolean
+
+  // ── Classification
+  severity   Severity
+  sourceType SourceType
+
+  // ── MITRE ATT&CK
+  mitreTechniqueId String?
+  mitreTactic      String?
+  mitreTechnique   String?
+
+  // ── Compliance
+  compliancePciDss    String[]
+  complianceGdpr      String[]
+  complianceNist80053 String[]
+  complianceHipaa     String[]
+  complianceTsc       String[]
+
+  // ── Agent
+  agentId   String
+  agentName String
+  agentIp   String
+
+  // ── Wazuh manager
+  managerName String
+
+  // ── Decoder
+  decoderName   String
+  decoderParent String?
+
+  // ── Predecoder
+  predecoderProgramName String?
+  predecoderTimestamp   String?
+  predecoderHostname    String?
+
+  // ── Network
+  srcIp   String?
+  srcPort String?
+  dstIp   String?
+  dstPort String?
+
+  // ── GeoIP
+  geoCountryName    String?
+  geoCountryIsoCode String?
+  geoCityName       String?
+  geoRegionName     String?
+  geoLat            Float?
+  geoLon            Float?
+
+  // ── Log source
+  location String
+  fullLog  String
+
+  // ── Raw decoder payload
+  data Json
+
+  // ── SOC workflow
+  status    AlertStatus @default(new)
+  assignee  String?
+  notes     String      @default("")
+  escalated Boolean     @default(false)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  // ── Relations
+  logs Log[]
+
+  // ── Indexes
+  @@index([clientId])
+  @@index([status])
+  @@index([severity])
+  @@index([sourceType])
+  @@index([timestamp])
+  @@index([ruleLevel])
+  @@index([srcIp])
+  @@index([agentId])
+  @@index([clientId, status])
+  @@index([clientId, severity])
+
+  @@map("alerts")
+}
+
+// ─── Log ─────────────────────────────────────────────────────────────────────
+
+model Log {
+  // ── Wazuh identity
+  id             String   @id
+  wazuhTimestamp String
+  timestamp      DateTime @map("@timestamp")
+
+  // ── Correlation
+  alertId         String
+  correlationType CorrelationType
+
+  // ── Rule
+  ruleId          String
+  ruleLevel       Int
+  ruleDescription String
+  ruleGroups      String[]
+  ruleFiredtimes  Int
+  ruleMail        Boolean
+
+  // ── Agent
+  agentId   String
+  agentName String
+  agentIp   String
+
+  // ── Manager
+  managerName String
+
+  // ── Decoder
+  decoderName   String
+  decoderParent String?
+
+  // ── Predecoder
+  predecoderProgramName String?
+  predecoderTimestamp   String?
+  predecoderHostname    String?
+
+  // ── Network
+  srcIp String?
+
+  // ── Log source
+  location String
+  fullLog  String
+
+  // ── Raw decoder payload
+  data Json
+
+  // ── Relations
+  alert Alert @relation(fields: [alertId], references: [id], onDelete: Cascade)
+
+  // ── Indexes
+  @@index([alertId])
+  @@index([correlationType])
+  @@index([timestamp])
+  @@index([agentId])
+  @@index([srcIp])
+  @@index([alertId, correlationType])
+
+  @@map("logs")
+}
