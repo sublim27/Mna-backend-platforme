@@ -13,9 +13,6 @@ export class AuthGuard implements CanActivate {
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest();
 
-    console.log('HEADERS:', request.headers);
-    console.log('COOKIES:', request.headers.cookie);
-
     const session = await this.authService.getSession(request);
 
     if (!session) {

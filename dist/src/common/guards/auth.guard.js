@@ -19,8 +19,6 @@ let AuthGuard = class AuthGuard {
     }
     async canActivate(context) {
         const request = context.switchToHttp().getRequest();
-        console.log('HEADERS:', request.headers);
-        console.log('COOKIES:', request.headers.cookie);
         const session = await this.authService.getSession(request);
         if (!session) {
             throw new common_1.UnauthorizedException('You must be logged in');

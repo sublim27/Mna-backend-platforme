@@ -12,12 +12,13 @@ const alerts_controller_1 = require("./alerts.controller");
 const alerts_service_1 = require("./alerts.service");
 const alerts_repository_1 = require("./alerts.repository");
 const logs_module_1 = require("../logs/logs.module");
+const auth_module_1 = require("../auth/auth.module");
 let AlertsModule = class AlertsModule {
 };
 exports.AlertsModule = AlertsModule;
 exports.AlertsModule = AlertsModule = __decorate([
     (0, common_1.Module)({
-        imports: [logs_module_1.LogsModule],
+        imports: [logs_module_1.LogsModule, auth_module_1.AuthModule],
         controllers: [alerts_controller_1.AlertsController],
         providers: [alerts_service_1.AlertsService, alerts_repository_1.AlertsRepository],
         exports: [alerts_repository_1.AlertsRepository],

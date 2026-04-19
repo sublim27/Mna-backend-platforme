@@ -23,8 +23,29 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
+  notifications Notification[]
 
   @@map("user")
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  message   String
+  type      String   @default("incident_created")
+  link      String?
+  isRead    Boolean  @default(false)
+  readAt    DateTime?
+  metadata  Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead, createdAt])
+  @@index([userId, createdAt])
+  @@map("notifications")
 }
 
 model Session {
@@ -131,6 +152,7 @@ model Client {
   name      String
   shortName String
   industry  String
+  siemTechnology String @default("Wazuh")
   color     String @default("#1AABBA")
 
   // ── Contact

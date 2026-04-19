@@ -1,10 +1,11 @@
 import {
   Controller, Get, Patch, Param,
-  Query, Body, HttpCode, HttpStatus,
+  Query, Body, HttpCode, HttpStatus, UseGuards,
 } from '@nestjs/common';
 import { AlertsService }         from './alerts.service';
 import { LogsService }           from '../logs/logs.service';
 import { AlertsQueryDto, UpdateAlertStatusDto } from './dto/alerts.dto';
+import { AuthGuard } from '../common/guards/auth.guard';
 
 /**
  * ALERTS ENDPOINTS
@@ -21,6 +22,7 @@ import { AlertsQueryDto, UpdateAlertStatusDto } from './dto/alerts.dto';
  * to prevent them from being swallowed as an id value.
  */
 @Controller('api/alerts')
+@UseGuards(AuthGuard)
 export class AlertsController {
   constructor(
     private readonly alertsService: AlertsService,

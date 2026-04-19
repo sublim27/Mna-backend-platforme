@@ -19,6 +19,9 @@ export class CreateClientDto {
   @IsString()
   industry!: string;
 
+  @IsOptional() @IsString()
+  siemTechnology?: string;
+
   @IsOptional() @IsHexColor()
   color?: string;          // defaults to #1AABBA
 
@@ -57,6 +60,9 @@ export class UpdateClientDto {
   @IsOptional() @IsString()
   industry?: string;
 
+  @IsOptional() @IsString()
+  siemTechnology?: string;
+
   @IsOptional() @IsHexColor()
   color?: string;
 
@@ -90,6 +96,7 @@ export interface ClientResponse {
   name:           string;
   shortName:      string;
   industry:       string;
+  siemTechnology: string;
   color:          string;
   contactName:    string;
   contactEmail:   string;

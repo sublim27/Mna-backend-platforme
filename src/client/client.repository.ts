@@ -41,6 +41,7 @@ export class ClientsRepository {
         name:            dto.name,
         shortName:       dto.shortName,
         industry:        dto.industry,
+        siemTechnology:  dto.siemTechnology ?? 'Wazuh',
         color:           dto.color ?? '#1AABBA',
         contactName:     dto.contactName,
         contactEmail:    dto.contactEmail,

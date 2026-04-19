@@ -15,6 +15,7 @@ export declare class ClientsRepository {
         shortName: string;
         slug: string;
         industry: string;
+        siemTechnology: string;
         color: string;
         contactName: string;
         contactEmail: string;
@@ -46,6 +47,7 @@ export declare class ClientsRepository {
         shortName: string;
         slug: string;
         industry: string;
+        siemTechnology: string;
         color: string;
         contactName: string;
         contactEmail: string;
@@ -71,6 +73,7 @@ export declare class ClientsRepository {
         shortName: string;
         slug: string;
         industry: string;
+        siemTechnology: string;
         color: string;
         contactName: string;
         contactEmail: string;
@@ -96,6 +99,7 @@ export declare class ClientsRepository {
         shortName: string;
         slug: string;
         industry: string;
+        siemTechnology: string;
         color: string;
         contactName: string;
         contactEmail: string;
@@ -121,6 +125,7 @@ export declare class ClientsRepository {
         shortName: string;
         slug: string;
         industry: string;
+        siemTechnology: string;
         color: string;
         contactName: string;
         contactEmail: string;
@@ -155,6 +160,7 @@ export declare class ClientsRepository {
         shortName: string;
         slug: string;
         industry: string;
+        siemTechnology: string;
         color: string;
         contactName: string;
         contactEmail: string;
@@ -180,6 +186,7 @@ export declare class ClientsRepository {
         shortName: string;
         slug: string;
         industry: string;
+        siemTechnology: string;
         color: string;
         contactName: string;
         contactEmail: string;
@@ -205,6 +212,7 @@ export declare class ClientsRepository {
         shortName: string;
         slug: string;
         industry: string;
+        siemTechnology: string;
         color: string;
         contactName: string;
         contactEmail: string;

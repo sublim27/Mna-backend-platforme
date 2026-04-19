@@ -44,6 +44,7 @@
     "cors": "^2.8.6",
     "kafkajs": "^2.2.4",
     "kysely": "^0.28.15",
+    "nodemailer": "^8.0.5",
     "pg": "^8.20.0",
     "prisma": "^7.6.0",
     "reflect-metadata": "^0.2.2",

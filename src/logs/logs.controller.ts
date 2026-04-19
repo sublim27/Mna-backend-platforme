@@ -1,5 +1,6 @@
-import { Controller, Get, Param, Query } from '@nestjs/common';
+import { Controller, Get, Param, Query, UseGuards } from '@nestjs/common';
 import { LogsService } from './logs.service';
+import { AuthGuard } from '../common/guards/auth.guard';
 
 /**
  * LOGS ENDPOINTS
@@ -12,6 +13,7 @@ import { LogsService } from './logs.service';
  * Both routes return the same shape.
  */
 @Controller('api/logs')
+@UseGuards(AuthGuard)
 export class LogsController {
   constructor(private readonly logsService: LogsService) {}
 

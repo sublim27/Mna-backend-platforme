@@ -46,7 +46,6 @@ let UsersService = class UsersService {
                 }
             }
             else {
-                console.log('User is setting a password for the first time (OAuth Migration)');
             }
             const newHash = await (0, crypto_1.hashPassword)(dto.newPassword);
             if (account) {

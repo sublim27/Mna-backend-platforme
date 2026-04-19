@@ -52,7 +52,6 @@ export class UsersService {
         }
       } else {
         // --- SCENARIO: GOOGLE USER (No password yet) ---
-        console.log('User is setting a password for the first time (OAuth Migration)');
       }
 
       // Hash and Save the new password

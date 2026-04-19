@@ -13,6 +13,7 @@ export declare class ClientsService {
         shortName: string;
         slug: string;
         industry: string;
+        siemTechnology: string;
         color: string;
         contactName: string;
         contactEmail: string;
@@ -44,6 +45,7 @@ export declare class ClientsService {
         shortName: string;
         slug: string;
         industry: string;
+        siemTechnology: string;
         color: string;
         contactName: string;
         contactEmail: string;
@@ -69,6 +71,7 @@ export declare class ClientsService {
         shortName: string;
         slug: string;
         industry: string;
+        siemTechnology: string;
         color: string;
         contactName: string;
         contactEmail: string;
@@ -94,6 +97,7 @@ export declare class ClientsService {
         shortName: string;
         slug: string;
         industry: string;
+        siemTechnology: string;
         color: string;
         contactName: string;
         contactEmail: string;
@@ -119,6 +123,7 @@ export declare class ClientsService {
         shortName: string;
         slug: string;
         industry: string;
+        siemTechnology: string;
         color: string;
         contactName: string;
         contactEmail: string;

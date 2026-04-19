@@ -15,16 +15,12 @@ export class UsersController {
 
   @Get('me')
   async getProfile(@Req() req: Request) {
-    console.log('COOKIESssss:sdasdasdasdasdasdasda');
-    console.log('USER:', (req as any).user);
     const user = (req as any).user;
     return this.usersService.getProfile(user.id);
   }
 
   @Put('me')
   async updateProfile(@Req() req: Request, @Body() dto: UpdateProfileDto) {
-    console.log('COOKIESssss:sdasdasdasdasdasdasda');
-    console.log('USER:', (req as any).user);
     const user = (req as any).user;
     return this.usersService.updateProfile(user.id, dto);
   }

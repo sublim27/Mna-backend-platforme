@@ -905,8 +905,8 @@ export declare const auth: import("better-auth", { with: { "resolution-mode": "i
             enabled: false;
         };
         defaultCookieAttributes: {
-            sameSite: "lax";
-            secure: false;
+            sameSite: "none" | "lax";
+            secure: boolean;
             httpOnly: true;
         };
     };

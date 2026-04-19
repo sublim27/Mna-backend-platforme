@@ -6,6 +6,9 @@ import { AlertsModule } from './alerts/alerts.module';
 import { LogsModule }   from './logs/logs.module';      
 import { PrismaModule } from './prisma.module';
 import { ClientsModule } from './client/client.module';
+import { IncidentsModule } from './incidents/incidents.module';
+import { NotificationsModule } from './notifications/notifications.module';
+import { SecurityModule } from './security/security.module';
 
 @Module({
   imports: [
@@ -18,7 +21,10 @@ import { ClientsModule } from './client/client.module';
     UsersModule,
     AlertsModule,  
     LogsModule,   
-    ClientsModule 
+    ClientsModule,
+    IncidentsModule,
+    NotificationsModule,
+    SecurityModule,
   ],
 })
 export class AppModule {}

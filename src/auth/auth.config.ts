@@ -4,6 +4,8 @@ import { prismaAdapter } from '@better-auth/prisma-adapter'
 import { admin } from 'better-auth/plugins'
 import { prisma } from '../prisma'
 
+const isProduction = process.env.NODE_ENV === 'production'
+
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
     provider: 'postgresql',
@@ -20,15 +22,17 @@ export const auth = betterAuth({
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
     },
   },
-  trustedOrigins: [process.env.FRONTEND_URL!],
-  plugins: [admin()],   // ← added
+  trustedOrigins: [process.env.FRONTEND_URL].filter(
+    (origin): origin is string => Boolean(origin),
+  ),
+  plugins: [admin()],
   advanced: {
     crossSubDomainCookies: {
       enabled: false,
     },
     defaultCookieAttributes: {
-      sameSite: 'lax',
-      secure: false,
+      sameSite: isProduction ? 'none' : 'lax',
+      secure: isProduction,
       httpOnly: true,
     },
   },

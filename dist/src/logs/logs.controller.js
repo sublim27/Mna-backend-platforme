@@ -15,6 +15,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.LogsController = void 0;
 const common_1 = require("@nestjs/common");
 const logs_service_1 = require("./logs.service");
+const auth_guard_1 = require("../common/guards/auth.guard");
 let LogsController = class LogsController {
     logsService;
     constructor(logsService) {
@@ -45,6 +46,7 @@ __decorate([
 ], LogsController.prototype, "findByAlertId", null);
 exports.LogsController = LogsController = __decorate([
     (0, common_1.Controller)('api/logs'),
+    (0, common_1.UseGuards)(auth_guard_1.AuthGuard),
     __metadata("design:paramtypes", [logs_service_1.LogsService])
 ], LogsController);
 //# sourceMappingURL=logs.controller.js.map

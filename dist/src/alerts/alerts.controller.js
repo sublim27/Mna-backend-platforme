@@ -17,6 +17,7 @@ const common_1 = require("@nestjs/common");
 const alerts_service_1 = require("./alerts.service");
 const logs_service_1 = require("../logs/logs.service");
 const alerts_dto_1 = require("./dto/alerts.dto");
+const auth_guard_1 = require("../common/guards/auth.guard");
 let AlertsController = class AlertsController {
     alertsService;
     logsService;
@@ -91,6 +92,7 @@ __decorate([
 ], AlertsController.prototype, "updateStatus", null);
 exports.AlertsController = AlertsController = __decorate([
     (0, common_1.Controller)('api/alerts'),
+    (0, common_1.UseGuards)(auth_guard_1.AuthGuard),
     __metadata("design:paramtypes", [alerts_service_1.AlertsService,
         logs_service_1.LogsService])
 ], AlertsController);

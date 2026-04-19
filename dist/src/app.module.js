@@ -15,6 +15,9 @@ const alerts_module_1 = require("./alerts/alerts.module");
 const logs_module_1 = require("./logs/logs.module");
 const prisma_module_1 = require("./prisma.module");
 const client_module_1 = require("./client/client.module");
+const incidents_module_1 = require("./incidents/incidents.module");
+const notifications_module_1 = require("./notifications/notifications.module");
+const security_module_1 = require("./security/security.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -30,7 +33,10 @@ exports.AppModule = AppModule = __decorate([
             users_module_1.UsersModule,
             alerts_module_1.AlertsModule,
             logs_module_1.LogsModule,
-            client_module_1.ClientsModule
+            client_module_1.ClientsModule,
+            incidents_module_1.IncidentsModule,
+            notifications_module_1.NotificationsModule,
+            security_module_1.SecurityModule,
         ],
     })
 ], AppModule);

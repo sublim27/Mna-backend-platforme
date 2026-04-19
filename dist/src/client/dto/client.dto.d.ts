@@ -3,6 +3,7 @@ export declare class CreateClientDto {
     shortName: string;
     slug: string;
     industry: string;
+    siemTechnology?: string;
     color?: string;
     contactName: string;
     contactEmail: string;
@@ -16,6 +17,7 @@ export declare class UpdateClientDto {
     name?: string;
     shortName?: string;
     industry?: string;
+    siemTechnology?: string;
     color?: string;
     contactName?: string;
     contactEmail?: string;
@@ -31,6 +33,7 @@ export interface ClientResponse {
     name: string;
     shortName: string;
     industry: string;
+    siemTechnology: string;
     color: string;
     contactName: string;
     contactEmail: string;

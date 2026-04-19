@@ -25,14 +25,10 @@ let UsersController = class UsersController {
         this.usersService = usersService;
     }
     async getProfile(req) {
-        console.log('COOKIESssss:sdasdasdasdasdasdasda');
-        console.log('USER:', req.user);
         const user = req.user;
         return this.usersService.getProfile(user.id);
     }
     async updateProfile(req, dto) {
-        console.log('COOKIESssss:sdasdasdasdasdasdasda');
-        console.log('USER:', req.user);
         const user = req.user;
         return this.usersService.updateProfile(user.id, dto);
     }

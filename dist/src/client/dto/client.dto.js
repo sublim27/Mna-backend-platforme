@@ -16,6 +16,7 @@ class CreateClientDto {
     shortName;
     slug;
     industry;
+    siemTechnology;
     color;
     contactName;
     contactEmail;
@@ -44,6 +45,11 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreateClientDto.prototype, "industry", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreateClientDto.prototype, "siemTechnology", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsHexColor)(),
@@ -83,6 +89,7 @@ class UpdateClientDto {
     name;
     shortName;
     industry;
+    siemTechnology;
     color;
     contactName;
     contactEmail;
@@ -110,6 +117,11 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], UpdateClientDto.prototype, "industry", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], UpdateClientDto.prototype, "siemTechnology", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsHexColor)(),
